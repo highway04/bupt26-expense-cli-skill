@@ -1,0 +1,66 @@
+diff --git a/ledger.py b/ledger.py
+index 4724868..6fca636 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -21,0 +22,6 @@ def parse_date(value):
++def parse_month(value):
++    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", value) and 1 <= int(value[:4]) <= 9999:
++        return value
++    raise argparse.ArgumentTypeError("month must be a valid YYYY-MM")
++
++
+@@ -72,0 +79,10 @@ def list_entries(args):
++def entries_for_month(entries, month):
++    return [entry for entry in entries if entry.get("date", "")[:7] == month]
++
++
++def summarize_month(args):
++    entries = entries_for_month(read_entries(args.data), args.month)
++    total = sum((Decimal(entry["amount"]) for entry in entries), Decimal("0.00"))
++    print(format(total, ".2f"))
++
++
+@@ -87,0 +104,4 @@ def main():
++    summary = commands.add_parser("summary", help="sum expenses for a month")
++    summary.add_argument("--month", required=True, type=parse_month)
++    summary.set_defaults(handler=summarize_month)
++
+diff --git a/tests/test_ledger.py b/tests/test_ledger.py
+index 6a1baa6..f81b569 100644
+--- a/tests/test_ledger.py
++++ b/tests/test_ledger.py
+@@ -55,0 +56,34 @@ class LedgerCliTests(unittest.TestCase):
++
++    def test_summary_totals_only_the_requested_month(self):
++        self.add_expense("2026-11-02", "10.10", "餐饮")
++        self.add_expense("2026-11-06", "2.20", "交通")
++        self.add_expense("2026-12-01", "5.00", "其他")
++
++        result = self.run_cli("summary", "--month", "2026-11")
++
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(result.stdout, "12.30\n")
++
++    def test_summary_returns_zero_for_month_without_expenses(self):
++        self.add_expense("2026-11-02", "10.10", "餐饮")
++
++        result = self.run_cli("summary", "--month", "2026-10")
++
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(result.stdout, "0.00\n")
++
++    def test_summary_accepts_year_boundaries(self):
++        for month in ("0001-01", "9999-12"):
++            with self.subTest(month=month):
++                result = self.run_cli("summary", "--month", month)
++
++                self.assertEqual(result.returncode, 0, result.stderr)
++                self.assertEqual(result.stdout, "0.00\n")
++
++    def test_summary_rejects_invalid_month(self):
++        for month in ("2026-13", "0000-01", "10000-01", "2026-1"):
++            with self.subTest(month=month):
++                result = self.run_cli("summary", "--month", month)
++
++                self.assertEqual(result.returncode, 2)
++                self.assertIn("month must be a valid YYYY-MM", result.stderr)

@@ -1,0 +1,43 @@
+> python -m unittest discover -s tests -v
+[Codex 新会话工具输出，已将绝对路径替换为仓库相对路径]
+test_add_persists_and_list_keeps_order (test_ledger.LedgerCliTests.test_add_persists_and_list_keeps_order) ... ok
+test_add_rejects_invalid_amount_before_writing (test_ledger.LedgerCliTests.test_add_rejects_invalid_amount_before_writing) ... ok
+test_list_before_first_expense (test_ledger.LedgerCliTests.test_list_before_first_expense) ... ok
+test_summary_rejects_invalid_month (test_ledger.LedgerCliTests.test_summary_rejects_invalid_month) ... FAIL
+test_summary_returns_zero_for_month_without_expenses (test_ledger.LedgerCliTests.test_summary_returns_zero_for_month_without_expenses) ... FAIL
+test_summary_totals_only_the_requested_month (test_ledger.LedgerCliTests.test_summary_totals_only_the_requested_month) ... FAIL
+
+======================================================================
+FAIL: test_summary_rejects_invalid_month (test_ledger.LedgerCliTests.test_summary_rejects_invalid_month)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_ledger.py", line 79, in test_summary_rejects_invalid_month
+    self.assertIn("month must be a valid YYYY-MM", result.stderr)
+AssertionError: 'month must be a valid YYYY-MM' not found in "usage: ledger.py [-h] --data DATA {add,list} ...\nledger.py: error: argument command: invalid choice: 'summary' (choose from 'add', 'list')\n"
+
+======================================================================
+FAIL: test_summary_returns_zero_for_month_without_expenses (test_ledger.LedgerCliTests.test_summary_returns_zero_for_month_without_expenses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_ledger.py", line 72, in test_summary_returns_zero_for_month_without_expenses
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: ledger.py [-h] --data DATA {add,list} ...
+ledger.py: error: argument command: invalid choice: 'summary' (choose from 'add', 'list')
+
+
+======================================================================
+FAIL: test_summary_totals_only_the_requested_month (test_ledger.LedgerCliTests.test_summary_totals_only_the_requested_month)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_ledger.py", line 64, in test_summary_totals_only_the_requested_month
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: ledger.py [-h] --data DATA {add,list} ...
+ledger.py: error: argument command: invalid choice: 'summary' (choose from 'add', 'list')
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.947s
+
+FAILED (failures=3)
+
+Exit code: 1

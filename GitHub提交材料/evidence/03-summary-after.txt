@@ -1,0 +1,16 @@
+> python -m unittest discover -s tests -v
+[Codex 新会话工具输出]
+test_add_persists_and_list_keeps_order (test_ledger.LedgerCliTests.test_add_persists_and_list_keeps_order) ... ok
+test_add_rejects_invalid_amount_before_writing (test_ledger.LedgerCliTests.test_add_rejects_invalid_amount_before_writing) ... ok
+test_list_before_first_expense (test_ledger.LedgerCliTests.test_list_before_first_expense) ... ok
+test_summary_accepts_year_boundaries (test_ledger.LedgerCliTests.test_summary_accepts_year_boundaries) ... ok
+test_summary_rejects_invalid_month (test_ledger.LedgerCliTests.test_summary_rejects_invalid_month) ... ok
+test_summary_returns_zero_for_month_without_expenses (test_ledger.LedgerCliTests.test_summary_returns_zero_for_month_without_expenses) ... ok
+test_summary_totals_only_the_requested_month (test_ledger.LedgerCliTests.test_summary_totals_only_the_requested_month) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.293s
+
+OK
+
+Exit code: 0
